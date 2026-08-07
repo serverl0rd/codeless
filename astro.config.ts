@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 // import { remarkReadingTime } from "./src/utils/remark-reading-time";
-import tailwind from "@astrojs/tailwind";
 import path from "path";
 import { CUSTOM_DOMAIN, BASE_PATH } from "./src/constants";
 const getSite = function () {
@@ -59,9 +58,9 @@ export default defineConfig({
 		: {},
 	integrations: [
 		// mdx({}),
-		tailwind({
-			applyBaseStyles: false,
-		}),
+		// Tailwind CSS v3 is processed via PostCSS (see postcss.config.js). The
+		// @astrojs/tailwind integration was removed in the Astro 7 upgrade; Astro's
+		// built-in Vite/PostCSS pipeline picks up the tailwindcss plugin directly.
 		// astroImageTools,
 		buildTimestampRecorder(),
 		CustomIconDownloader(),
